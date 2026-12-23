@@ -9,11 +9,9 @@ class UserManager(BaseUserManager):
         Creates and saves a User with the given email and password.
         """
         if not phone:
-            raise ValueError("Users must have an email address")
+            raise ValueError("Users must have a phone number")
 
-        user = self.model(
-            phone=self.normalize_email(phone),
-        )
+        user = self.model(phone=phone)
 
         user.set_password(password)
         user.save(using=self._db)

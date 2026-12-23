@@ -1,5 +1,5 @@
 import random
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.db.models import Model
 from django.shortcuts import render, redirect
 from django.views import View
@@ -72,5 +72,10 @@ class CheckOtpView(View):
             form.add_error("phone", "invalid data")
 
         return render(request, 'account/check_otp.html', {'form': form})
+
+
+def user_logout(request):
+    logout(request)
+    return redirect(reverse('home:home'))
 
 
